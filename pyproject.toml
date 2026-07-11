@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "yt-pi-receiver"
+version = "0.1.0"
+description = "Raspberry Pi receiver for YTMDesktop audio bridge"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+  "aiohttp>=3.9.0",
+  "numpy>=1.26.0",
+  "sounddevice>=0.4.6",
+  "pygame>=2.5.0",
+  "opuslib>=3.0.1",
+]
+
+[project.scripts]
+yt-pi-receiver = "yt_pi_receiver.__main__:main"
+
+[tool.setuptools.packages.find]
+include = ["yt_pi_receiver*"]

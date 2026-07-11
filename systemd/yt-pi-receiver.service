@@ -1,0 +1,19 @@
+[Unit]
+Description=YT Pi Receiver (YTMDesktop audio + now-playing bridge)
+After=network-online.target sound.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=pi
+Group=pi
+WorkingDirectory=/opt/yt-pi-receiver
+Environment=PYTHONUNBUFFERED=1
+Environment=SDL_VIDEODRIVER=fbcon
+Environment=SDL_FBDEV=/dev/fb0
+ExecStart=/opt/yt-pi-receiver/.venv/bin/python -m yt_pi_receiver --config /etc/yt-pi-receiver/config.toml
+Restart=on-failure
+RestartSec=3
+
+[Install]
+WantedBy=multi-user.target

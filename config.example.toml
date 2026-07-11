@@ -1,0 +1,15 @@
+[bridge]
+host = "0.0.0.0"
+port = 9870
+# Generate with: python3 -c 'import secrets; print(secrets.token_urlsafe(24))'
+token = "CHANGE_ME"
+
+[audio]
+device = "default"
+buffer_ms = 80
+
+[ui]
+framebuffer = "/dev/fb0"
+sdl_videodriver = "fbcon"
+width = 480
+height = 320
